@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResolvAI | Autonomous SRE Agent</title>
+    <!-- Modern Typography -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .mock-alert.active {
+            border-color: #00FFCC;
+            box-shadow: 0 4px 15px rgba(0, 255, 204, 0.2);
+            background: linear-gradient(145deg, rgba(20, 20, 30, 0.8), rgba(0, 255, 204, 0.05));
+        }
+    </style>
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+
+    <header>
+        <div class="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="#00FFCC" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M2 17L12 22L22 17" stroke="#00FFCC" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                <path d="M2 12L12 17L22 12" stroke="#00FFCC" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+            </svg>
+            <h1>Resolv<span class="highlight">AI</span></h1>
+        </div>
+        <div class="status-badge pulse-active">
+            <span class="dot"></span> Agent Active
+        </div>
+    </header>
+
+    <main class="container">
+
+        <section class="left-panel">
+            <div class="card glass">
+                <div class="card-header">
+                    <h2>Live Incident Scanner</h2>
+                    <span class="env-tag">PRODUCTION</span>
+                </div>
+                <div class="feed-content">
+                    <p class="subtitle">Point the agent at any live log file and GitHub repository.</p>
+
+                    <div class="form-group">
+                        <label for="repo_url">GitHub Repository</label>
+                        <input type="text" id="repo_url" value="arbaazkhan4617/broken-app-demo"
+                            placeholder="owner/repo">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="log_file_path">Production Log File Path</label>
+                        <input type="text" id="log_file_path"
+                            value="/home/ubuntu/Documents/Devpost/CodePup-HackFest-2/spring-demo/spring-app.log"
+                            placeholder="/absolute/path/to/your/server.log">
+                    </div>
+
+                    <div class="mock-alert" id="scan-logs-btn">
+                        <div class="alert-icon">🤖</div>
+                        <div class="alert-text">
+                            <strong>Enable Autopilot Mode</strong>
+                            <span id="btn-status">Agent will infinitely listen to logs and auto-fix any crashes
+                                instantly.</span>
+                        </div>
+                        <div class="alert-action" id="btn-action">ENGAGE</div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="right-panel">
+            <div class="card glass terminal">
+                <div class="terminal-header">
+                    <div class="mac-buttons">
+                        <span></span><span></span><span></span>
+                    </div>
+                    <div class="terminal-title">Agent Execution Log</div>
+                </div>
+                <div class="terminal-body" id="terminal-logs">
+                    <div class="log-line system">Waiting for Autopilot engagement...</div>
+                    <div class="cursor"></div>
+                </div>
+            </div>
+
+            <div class="result-card glass hidden" id="result-card">
+                <div class="success-icon">✨</div>
+                <h2>Fix Generated & PR Auto-Merged!</h2>
+                <p>ResolvAI autonomously found the bug, generated a patch, and securely merged it into main.</p>
+                <a href="#" target="_blank" class="glow-button" id="pr-link">View Pull Request</a>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
